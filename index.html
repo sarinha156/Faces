@@ -389,7 +389,14 @@ footer .cod b{color:var(--azul)}
   .hero:not(.vis) .fl>*{opacity:1;scale:1}
   #loader{display:none}
 }
-.sobre em.destaque{font-family:var(--serif);font-style:italic;color:var(--azul);font-size:1.3em;line-height:1}
+.sobre .wd{position:relative;display:inline-block;background:var(--bordo);color:var(--creme);font-family:var(--serif);font-style:italic;font-size:1.2em;line-height:1.1;padding:2px 14px 4px;border-radius:99px;border:1.5px solid var(--azul);box-shadow:3px 3px 0 var(--azul);margin:4px 38px 0 2px;white-space:nowrap}
+.sobre .brilho{position:absolute;left:100%;top:-16px;width:40px;height:44px;margin-left:4px}
+.sobre .brilho svg{position:absolute;fill:var(--azul);animation:brilha 2.4s ease-in-out infinite}
+.sobre .brilho .b1{width:22px;left:8px;top:0}
+.sobre .brilho .b2{width:13px;left:26px;top:20px;fill:var(--creme);animation-delay:.8s}
+.sobre .brilho .b3{width:10px;left:2px;top:28px;animation-delay:1.6s}
+@keyframes brilha{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1) rotate(90deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.sobre .brilho svg{animation:none;opacity:1}}
 </style>
 </head>
 <body class="carregando">
@@ -559,9 +566,9 @@ footer .cod b{color:var(--azul)}
       <div>
         <h2><span class="ln"><span>Prazer,</span></span><span class="ln"><span>Sarah Cristina</span></span></h2>
         <p class="sub serif">web designer em São Paulo</p>
-        <p class="rv">Sou apaixonada por design desde criança. Vivia desenhando e dizia que ia ser estilista.</p>
-        <p class="rv">Aos 13, criei um blog no Blogger e nunca publiquei nada: passava horas mexendo no layout e na posição dos widgets. Foi conversando com meu pai que descobri que aquilo tinha nome: <em class="destaque">web design</em>.</p>
-        <p class="rv">Aos 16, aprendi a desenvolver sites de verdade no técnico em Informática, e o amor só cresceu. Hoje são mais de 6 anos na área e mais de 100 sites criados na Inova Cartórios, da primeira conversa com o cliente até o site no ar.</p>
+        <p class="rv">Desde criança, design é a minha paixão. Eu vivia desenhando e jurava que seria estilista.</p>
+        <p class="rv">Aos 13, criei um blog no Blogger e nunca publiquei um post sequer: passava horas mudando cores, fontes e a posição de cada widget. Um dia, contando isso para o meu pai, descobri que aquilo tinha nome: <span class="wd">web design<span class="brilho" aria-hidden="true"><svg class="b1" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg><svg class="b2" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg><svg class="b3" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span></span></p>
+        <p class="rv">Aos 16, no técnico em Informática, aprendi a construir sites do jeito certo, e a paixão virou profissão. Hoje são mais de 6 anos na área e mais de 100 sites criados na Inova Cartórios, da primeira conversa com o cliente até o site no ar.</p>
         <div class="nome rv">
           <div class="letras"><b>S</b>arah <b>C</b>ristina <b>E</b>stevão <b>F</b>erreira d<b>A</b> <b>S</b>ilva → <b>Faces</b></div>
           <small>O nome do estúdio vem de interfaces, da cara de uma marca e do meu próprio nome.</small>
