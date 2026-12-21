@@ -581,11 +581,11 @@ footer .cod b{color:var(--azul)}
     <div class="wrap">
       <div class="fixo">
         <div class="disco" id="disco">
-          <img class="on" src="assets/exp/g-neutra.png" alt="" width="520" height="529">
-          <img src="assets/exp/g-sorriso.png" alt="" width="520" height="529">
+          <img class="on" src="assets/exp/g-sorriso.png" alt="" width="520" height="529">
+          <img src="assets/exp/g-neutra.png" alt="" width="520" height="529">
           <img src="assets/exp/g-surpresa.png" alt="" width="520" height="529">
           <img src="assets/exp/g-circulo.png" alt="" width="520" height="520">
-          <span class="nm" id="capNm">atenta ao detalhe</span>
+          <span class="nm" id="capNm">pensando no seu projeto</span>
         </div>
       </div>
       <div>
@@ -942,7 +942,7 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')abrir(atual-1);if(e.ke
 /* ---- rolagem: um laço só ---- */
 const topo=$('#topo'),prog=$('#prog'),fls=$$('.fl[data-d]'),caps=$$('article.cap'),capsBox=$('#caps'),pontos=$$('.caps .pontos i'),discoImgs=$$('#disco img'),capN=$('#capN'),capNm=$('#capNm'),linhas=$$('.linha');
 const t1=$('#trilho1'),t2=$('#trilho2');
-const nomesExp=['atenta ao detalhe','ideia aprovada','uau!','todas as faces'];
+const nomesExp=['pensando no seu projeto','ideia aprovada','uau, ficou lindo!','todas as faces'];
 let ultY=scrollY,vel=0,off1=0,off2=0,capAtual=-1,mx=0,my=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 function quadro(){
