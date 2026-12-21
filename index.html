@@ -459,7 +459,7 @@ footer .cod b{color:var(--azul)}
           <img src="assets/exp/g-surpresa.png" alt="" width="900" height="915">
         </button>
         <img class="real" id="avReal" src="assets/foto-4.webp" alt="" width="900" height="1200">
-        <span class="exnm" id="avHeroNm">neutra</span>
+        <span class="exnm" id="avHeroNm">pensando no seu projeto</span>
         <div class="fl" data-d="-40" style="right:-4%;top:14%"><div class="chip">&lt;/&gt;</div></div>
         <div class="fl" data-d="55" style="right:-6%;top:52%"><div class="chip">Aa</div></div>
         <div class="fl" data-d="-25" style="left:-10%;bottom:16%"><div class="tg">design / web <span class="tog"></span></div></div>
@@ -534,7 +534,7 @@ footer .cod b{color:var(--azul)}
           <img src="assets/exp/g-sorriso.png" alt="" width="520" height="529">
           <img src="assets/exp/g-surpresa.png" alt="" width="520" height="529">
           <img src="assets/exp/g-circulo.png" alt="" width="520" height="520">
-          <span class="nm" id="capNm">neutra</span>
+          <span class="nm" id="capNm">atenta ao detalhe</span>
         </div>
       </div>
       <div>
@@ -866,7 +866,7 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')abrir(atual-1);if(e.ke
 /* ---- avatar do topo: expressões e foto ---- */
 {
   const bt=$('#avHero'),ims=[...bt.querySelectorAll('img')],nm=$('#avHeroNm'),palco=bt.closest('.palco');
-  const nomes=['neutra','sorriso de canto','surpresa','eu, de verdade'];const total=ims.length+1;let k=0;
+  const nomes=['pensando no seu projeto','ideia aprovada','uau, ficou lindo!','eu, de verdade'];const total=ims.length+1;let k=0;
   const vai=i=>{k=(i+total)%total;const foto=k===ims.length;palco.classList.toggle('foto',foto);ims.forEach((im,j)=>im.classList.toggle('on',foto?j===ims.length-1:j===k));nm.textContent=nomes[k];};
   // cada expressão fica 2,6 s; a foto aparece devagar e fica 6 s parada
   let t;const prox=()=>{clearTimeout(t);if(reduz)return;t=setTimeout(()=>{if(bt.matches(':hover'))return prox();vai(k+1);prox();},k===ims.length?6500:2600);};
@@ -877,7 +877,7 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')abrir(atual-1);if(e.ke
 /* ---- rolagem: um laço só ---- */
 const topo=$('#topo'),prog=$('#prog'),fls=$$('.fl[data-d]'),caps=$$('article.cap'),capsBox=$('#caps'),pontos=$$('.caps .pontos i'),discoImgs=$$('#disco img'),capN=$('#capN'),capNm=$('#capNm'),linhas=$$('.linha');
 const t1=$('#trilho1'),t2=$('#trilho2');
-const nomesExp=['neutra','sorriso de canto','surpresa','multifaces'];
+const nomesExp=['atenta ao detalhe','ideia aprovada','uau!','todas as faces'];
 let ultY=scrollY,vel=0,off1=0,off2=0,capAtual=-1,mx=0,my=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
 function quadro(){
