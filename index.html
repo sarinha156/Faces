@@ -83,7 +83,30 @@ nav a.lk:hover{color:var(--bordo)}
 nav a.lk:hover span::after{transform:scaleX(1);transform-origin:left}
 nav .sl{color:var(--bordo)}
 .prog{position:absolute;left:0;bottom:-1.5px;height:3px;background:var(--bordo);width:100%;transform-origin:0 50%;transform:scaleX(0)}
-@media(max-width:860px){nav a.lk{display:none}header .btn{padding:0 18px;min-height:46px}}
+@media(max-width:860px){nav a.lk,header nav .btn{display:none}}
+.hamb{display:none;all:unset;box-sizing:border-box}
+@media(max-width:860px){
+  .hamb{display:grid;place-content:center;gap:7px;width:52px;height:52px;border-radius:50%;background:var(--marinho);cursor:pointer;box-shadow:3px 3px 0 var(--azul)}
+  .hamb i{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--creme);transition:transform .45s var(--ease)}
+  body.menu-on .hamb i:first-child{transform:translateY(4.75px) rotate(45deg)}
+  body.menu-on .hamb i:last-child{transform:translateY(-4.75px) rotate(-45deg)}
+  .hamb:focus-visible{outline:3px solid var(--marinho);outline-offset:3px}
+}
+.menuM{position:fixed;inset:0;z-index:49;background:var(--creme);display:flex;flex-direction:column;justify-content:space-between;padding:120px 24px 32px;clip-path:circle(0% at calc(100% - 46px) 48px);transition:clip-path .7s var(--ease);visibility:hidden}
+body.menu-on .menuM{clip-path:circle(150% at calc(100% - 46px) 48px);visibility:visible}
+body.menu-on{overflow:hidden}
+body.menu-on header{transform:none!important}
+.mm-links{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px}
+body.menu-on .flut{opacity:0;pointer-events:none}
+.mm-links a{font:800 clamp(38px,11vw,56px)/1.1 var(--sans);font-variation-settings:"wdth" 80;color:var(--marinho);text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .6s var(--ease)}
+.mm-links a b{color:var(--bordo);font-weight:800}
+body.menu-on .mm-links a{opacity:1;transform:none}
+body.menu-on .mm-links a:nth-child(2){transition-delay:.05s}body.menu-on .mm-links a:nth-child(3){transition-delay:.1s}body.menu-on .mm-links a:nth-child(4){transition-delay:.15s}body.menu-on .mm-links a:nth-child(5){transition-delay:.2s}
+.mm-pe{display:flex;align-items:center;gap:14px;border-top:1.5px dashed var(--marinho);padding-top:18px}
+.mm-pe img{width:64px;height:auto;border-radius:50%;background:var(--azul);padding:4px}
+.mm-pe span{font-size:20px;color:var(--bordo)}
+.mm-pe{text-decoration:none}
+@media(min-width:861px){.menuM{display:none}}
 
 /* ---------- reveal ---------- */
 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
@@ -371,12 +394,26 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
 footer .fav{width:40px;height:40px}
 footer .cod b{color:var(--azul)}
 .fredes{display:flex;gap:6px;margin-left:auto;margin-right:64px}
-@media(max-width:560px){.fredes{margin-right:0}footer{padding-bottom:84px}}
+@media(max-width:560px){
+  footer{padding:28px 0 32px}
+  footer .wrap{flex-direction:column;justify-content:center;text-align:center;gap:14px}
+  footer .fav{width:48px;height:48px}
+  .fredes{margin:4px auto 0}
+  .fredes a{width:44px;height:44px}
+  .palco{width:min(82%,340px);margin-inline:auto}
+  .hero .fl[style*="right"]{right:-14px!important}
+  .hero .fl[style*="left:-10%"]{left:-14px!important}
+  .fl .chip{font-size:16px;padding:8px 12px}
+  .fl .tg,.fl .busca{font-size:13px}
+  .sobre .foto .fl{right:-4px;top:22%}
+  .fl .cu span{font-size:13px}
+}
 .fredes a,.fredes .breve{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--creme);border:1.5px solid rgba(143,184,229,.5);transition:background .3s,color .3s}
 .fredes svg{width:18px;height:18px}
 .fredes a:hover{background:var(--azul);color:var(--marinho)}
 .fredes .breve{opacity:.5;border-style:dashed}
-.flut{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.flut.fora{opacity:0;pointer-events:none;transform:translateY(20px)}
+.flut{transition:opacity .4s,transform .4s;position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px}
 .fb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--marinho);box-shadow:3px 3px 0 var(--marinho);transition:transform .35s var(--ease),opacity .35s,box-shadow .3s}
 .fb svg{width:24px;height:24px}
 .fb:hover{transform:translateY(-3px);box-shadow:4px 6px 0 var(--marinho)}
@@ -430,9 +467,23 @@ footer .cod b{color:var(--azul)}
       <a class="lk" href="#trajetoria"><span data-t="/trajetória"><b class="sl">/</b>trajetória</span></a>
       <a class="btn cheio mag" href="#contato">vamos conversar</a>
     </nav>
+    <button class="hamb" id="hamb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuM"><i></i><i></i></button>
   </div>
   <i class="prog" id="prog"></i>
 </header>
+<div class="menuM" id="menuM" aria-label="Menu" inert>
+  <nav class="mm-links">
+    <a href="#projetos"><b>/</b>projetos</a>
+    <a href="#servicos"><b>/</b>serviços</a>
+    <a href="#sobre"><b>/</b>sobre</a>
+    <a href="#trajetoria"><b>/</b>trajetória</a>
+    <a href="#contato"><b>/</b>contato</a>
+  </nav>
+  <a class="mm-pe" href="#contato">
+    <img src="assets/exp/sorriso.png" alt="" width="120" height="122">
+    <span class="serif">vamos conversar sobre o seu projeto?</span>
+  </a>
+</div>
 
 <main id="inicio">
   <div class="hero" id="hero">
@@ -454,8 +505,7 @@ footer .cod b{color:var(--azul)}
       <div class="palco">
         <div class="arco"></div>
         <button class="eu avh" id="avHero" type="button" aria-label="Avatar da Sarah, que vira a foto dela: clique para trocar" data-cur="clica em mim">
-          <img class="on" src="assets/exp/g-neutra.png" alt="" width="900" height="915">
-          <img src="assets/exp/g-sorriso.png" alt="" width="900" height="915">
+          <img class="on" src="assets/exp/g-sorriso.png" alt="" width="900" height="915">
           <img src="assets/exp/g-surpresa.png" alt="" width="900" height="915">
         </button>
         <img class="real" id="avReal" src="assets/foto-4.webp" alt="" width="900" height="1200">
@@ -866,12 +916,26 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')abrir(atual-1);if(e.ke
 /* ---- avatar do topo: expressões e foto ---- */
 {
   const bt=$('#avHero'),ims=[...bt.querySelectorAll('img')],nm=$('#avHeroNm'),palco=bt.closest('.palco');
-  const nomes=['pensando no seu projeto','ideia aprovada','uau, ficou lindo!','eu, de verdade'];const total=ims.length+1;let k=0;
+  const nomes=['pensando no seu projeto','uau, ficou lindo!','ideia aprovada'];const total=ims.length+1;let k=0;
   const vai=i=>{k=(i+total)%total;const foto=k===ims.length;palco.classList.toggle('foto',foto);ims.forEach((im,j)=>im.classList.toggle('on',foto?j===ims.length-1:j===k));nm.textContent=nomes[k];};
   // cada expressão fica 2,6 s; a foto aparece devagar e fica 6 s parada
   let t;const prox=()=>{clearTimeout(t);if(reduz)return;t=setTimeout(()=>{if(bt.matches(':hover'))return prox();vai(k+1);prox();},k===ims.length?6500:2600);};
   bt.addEventListener('click',()=>{vai(k+1);prox();});
   prox();
+}
+
+/* ---- menu do celular ---- */
+{
+  const hb=$('#hamb'),mm=$('#menuM');
+  const set=on=>{document.body.classList.toggle('menu-on',on);hb.setAttribute('aria-expanded',on);hb.setAttribute('aria-label',on?'Fechar menu':'Abrir menu');if(on)mm.removeAttribute('inert');else mm.setAttribute('inert','');};
+  hb.addEventListener('click',()=>set(!document.body.classList.contains('menu-on')));
+  mm.addEventListener('click',e=>{if(e.target.closest('a'))set(false);});
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});
+  addEventListener('resize',()=>{if(innerWidth>860)set(false);});
+}
+/* ---- botões flutuantes somem quando o rodapé aparece ---- */
+{
+  const fl=$('.flut');new IntersectionObserver(([e])=>fl.classList.toggle('fora',e.isIntersecting)).observe($('footer'));
 }
 
 /* ---- rolagem: um laço só ---- */
