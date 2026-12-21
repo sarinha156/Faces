@@ -506,6 +506,7 @@ footer .cod b{color:var(--azul)}
         <div class="arco"></div>
         <button class="eu avh" id="avHero" type="button" aria-label="Avatar da Sarah, que vira a foto dela: clique para trocar" data-cur="clica em mim">
           <img class="on" src="assets/exp/g-sorriso.png" alt="" width="900" height="915">
+          <img src="assets/exp/g-neutra.png" alt="" width="900" height="915">
           <img src="assets/exp/g-surpresa.png" alt="" width="900" height="915">
         </button>
         <img class="real" id="avReal" src="assets/foto-4.webp" alt="" width="900" height="1200">
@@ -916,7 +917,7 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')abrir(atual-1);if(e.ke
 /* ---- avatar do topo: expressões e foto ---- */
 {
   const bt=$('#avHero'),ims=[...bt.querySelectorAll('img')],nm=$('#avHeroNm'),palco=bt.closest('.palco');
-  const nomes=['pensando no seu projeto','uau, ficou lindo!','ideia aprovada'];const total=ims.length+1;let k=0;
+  const nomes=['pensando no seu projeto','ideia aprovada','uau, ficou lindo!','essa sou eu'];const total=ims.length+1;let k=0;
   const vai=i=>{k=(i+total)%total;const foto=k===ims.length;palco.classList.toggle('foto',foto);ims.forEach((im,j)=>im.classList.toggle('on',foto?j===ims.length-1:j===k));nm.textContent=nomes[k];};
   // cada expressão fica 2,6 s; a foto aparece devagar e fica 6 s parada
   let t;const prox=()=>{clearTimeout(t);if(reduz)return;t=setTimeout(()=>{if(bt.matches(':hover'))return prox();vai(k+1);prox();},k===ims.length?6500:2600);};
