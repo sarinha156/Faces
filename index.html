@@ -360,8 +360,9 @@ a.rede:hover{background:var(--marinho);color:var(--creme)}
 .rede small{font-weight:600;color:var(--bordo);font-size:12px}
 .logoviva{display:flex;align-items:center;gap:clamp(8px,2vw,24px)}
 .lv-av{position:relative;width:38%;aspect-ratio:900/915;flex:none}
-.lv-av img{position:absolute;inset:0;width:100%;opacity:0;transform:scale(.9) rotate(-5deg);transition:opacity .4s,transform .6s var(--ease)}
-.lv-av img.on{opacity:1;transform:none}
+.lv-av img{position:absolute;inset:0;width:100%;opacity:0;transition:opacity .7s ease-in-out}
+.lv-av img.on{opacity:1;z-index:2}
+.lv-av img.ant{opacity:1;z-index:1;transition:none}
 .lv-wm{width:62%}
 @media(max-width:860px){.contato .wrap{grid-template-columns:1fr}.logoviva{order:-1;max-width:420px}}
 
@@ -653,9 +654,9 @@ footer .cod b{color:var(--azul)}
       </div>
       <div class="logoviva rv" aria-label="Logo Faces design & web" role="img">
         <div class="lv-av" id="lvAv">
-          <img class="on" src="assets/exp/g-neutra.png" alt="" width="900" height="915" loading="lazy">
-          <img src="assets/exp/g-sorriso.png" alt="" width="900" height="915" loading="lazy">
-          <img src="assets/exp/g-surpresa.png" alt="" width="900" height="915" loading="lazy">
+          <img class="on" src="assets/exp/g-neutra.png" alt="" width="900" height="915">
+          <img src="assets/exp/g-sorriso.png" alt="" width="900" height="915">
+          <img src="assets/exp/g-surpresa.png" alt="" width="900" height="915">
         </div>
         <img class="lv-wm" src="assets/wordmark.png" alt="" width="900" height="370" loading="lazy">
       </div>
@@ -860,7 +861,7 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')abrir(atual-1);if(e.ke
 // avatar do logo no contato troca de expressão
 {
   const ims=$$('#lvAv img');let k=0;
-  if(!reduz)setInterval(()=>{k=(k+1)%ims.length;ims.forEach((im,i)=>im.classList.toggle('on',i===k));},2000);
+  if(!reduz)setInterval(()=>{const ant=ims[k];k=(k+1)%ims.length;ant.classList.add('ant');ant.classList.remove('on');ims[k].classList.add('on');setTimeout(()=>ant.classList.remove('ant'),800);},2600);
 }
 
 /* ---- avatar do topo: expressões e foto ---- */
